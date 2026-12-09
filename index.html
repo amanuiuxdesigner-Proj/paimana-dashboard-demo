@@ -408,7 +408,7 @@ a.linkcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .vsum{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
 .vsum div{flex:1;min-width:90px}
 /* Analytical metric strip at the top of the early-warning overlap card */
-.ovm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;margin-bottom:24px}
+.ovm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;margin-top:24px}
 .ovm>div{padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .ovm>div+div{border-left:1px solid var(--line)}
 .ovm .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
@@ -1644,11 +1644,11 @@ function renderOvInsights() {
   const tip = (nm, k) => mtip('mtip-' + k, nm, ...METRIC_HOW[k]);
   const metStrip = `<div class="ovm">${MET.map(([eb, nm, v, pv, upGood, k]) => `<div><span class="eyebrow">${eb}</span><h3>${nm}${tip(nm, k)}</h3>
     <b class="val num">${v == null || !isFinite(v) ? '–' : fmt1(v) + '%'}</b><span class="chg">${delta(v, pv, upGood, ' pts')}</span></div>`).join('')}</div>`;
-  $('#ovWarnBody').innerHTML = metStrip + `<div class="venn-wrap"><div>${svg}<p class="venn-note">Circles show overlaps, not size</p></div><div style="display:flex;flex-direction:column;gap:20px">
+  $('#ovWarnBody').innerHTML = `<div class="venn-wrap"><div>${svg}<p class="venn-note">Circles show overlaps, not size</p></div><div style="display:flex;flex-direction:column;gap:20px">
     <ul class="vlist">${SC.map((c, i) => `<li><span class="nb" style="background:${col[i]}">${i + 1}</span><span class="nm">${c.title}</span><span class="n num">${sets[i].size}</span>
       <small>${c.id === 'sc3' ? 'Misaligned' : 'Lagging or lapsed'} · ${R(only[i])} only in this chart</small></li>`).join('')}</ul>
     <div class="vsum"><div><b class="num">${union}</b><span>flagged by at least one chart (of ${act.length})</span></div><div><b class="num">${all3}</b><span>flagged by all three</span></div></div>
-  </div></div>
+  </div></div>${metStrip}
   <p class="sr-only" id="ovWarnSum">${MET.map(([, nm, v]) => `${nm} ${v == null || !isFinite(v) ? 'not available' : fmt1(v) + '%'}`).join('; ')}. ${union} of ${act.length} active projects are flagged by at least one early-warning chart; ${all3} by all three. ${SC.map((c, i) => `${c.title}: ${sets[i].size}`).join('; ')}. Opens Performance Analytics.</p>`;
 
   // Data quality score
