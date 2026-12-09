@@ -1642,7 +1642,7 @@ function renderOvInsights() {
     ['Monitoring &amp; administration', 'Administrative lag rate', m.lag, pm.lag, false, 'lag'],
     ['Project execution', 'Execution performance rate', m.exec, pm.exec, true, 'exec']];
   const tip = (nm, k) => mtip('mtip-' + k, nm, ...METRIC_HOW[k]);
-  const metStrip = `<div class="ovm">${MET.map(([eb, nm, v, pv, upGood, k]) => `<div><span class="eyebrow">${eb}</span><h3>${nm}${tip(nm, k)}</h3>
+  const metStrip = `<div class="ovm">${MET.map(([, nm, v, pv, upGood, k]) => `<div><h3>${nm}${tip(nm, k)}</h3>
     <b class="val num">${v == null || !isFinite(v) ? '–' : fmt1(v) + '%'}</b><span class="chg">${delta(v, pv, upGood, ' pts')}</span></div>`).join('')}</div>`;
   $('#ovWarnBody').innerHTML = `<div class="venn-wrap"><div>${svg}<p class="venn-note">Circles show overlaps, not size</p></div><div style="display:flex;flex-direction:column;gap:20px">
     <ul class="vlist">${SC.map((c, i) => `<li><span class="nb" style="background:${col[i]}">${i + 1}</span><span class="nm">${c.title}</span><span class="n num">${sets[i].size}</span>
