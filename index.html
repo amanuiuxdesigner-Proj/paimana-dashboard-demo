@@ -628,6 +628,7 @@ tr.sel td{background:var(--accent-soft)}
             <p class="subdesc" id="subDesc"></p>
           </div>
           <div id="headDash">
+          <button class="backbtn" id="pdBack" hidden><svg class="i"><use href="#i-chev"/></svg>Back to Dashboard</button>
           <div class="crumb">Dashboard / Line Ministry portfolio</div>
           <h1>Project Portfolio Dashboard</h1>
           <div class="meta">
@@ -1836,6 +1837,7 @@ function setView(force) {
   const onProject = S.view === 'project';
   const insightsTab = S.view === 'overview' && S.ovTab !== 'pd';  // the Insights tab always shows the whole portfolio, so no filters or month
   $('#dashHead').hidden = onProject; $('#dashToolbar').hidden = onProject || insightsTab; $('#dashHead .actions').hidden = insightsTab;
+  $('#pdBack').hidden = !(S.view === 'overview' && S.ovTab === 'pd');   // Project Details Overview returns to the Insights tab
   if (insightsTab && S.toWholePortfolio) S.toWholePortfolio();   // e.g. back from a filtered inner page
   $('#dashTabs').hidden = true;                              // one dashboard page; inner pages open from the Overview cards
   const PG = { analytics: ['Performance Analytics', 'Analytical metrics and early-warning charts for the projects in the current filters.'],
@@ -1892,6 +1894,7 @@ function init() {
     setView();
     if (focus) t.focus();
   };
+  $('#pdBack').addEventListener('click', () => { selectOvTab($('#ovtab-pa'), true); scrollTo(0, 0); });
   $('#ovTabs').addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) selectOvTab(t); });
   $('#ovTabs').addEventListener('keydown', e => {
     const i = ovTabs.indexOf(document.activeElement); if (i < 0) return;
